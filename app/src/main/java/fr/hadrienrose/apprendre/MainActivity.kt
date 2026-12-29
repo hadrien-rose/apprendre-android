@@ -186,6 +186,13 @@ class MainActivity : Activity() {
             if (s != null) main.post { askAlarmOnce() }
         }
 
+        /** Le verrou de Prisme (Verrou) : la réponse revient à la page par `window.verrouSigne`, si elle est encore la nôtre. */
+        @JavascriptInterface
+        fun verrouSigner(defi: String?) {
+            if (!Rules.isSiteHost(pageHost)) return
+            main.post { if (!isFinishing) Verrou.signer(this@MainActivity, defi) { if (Rules.isSiteHost(pageHost)) web.evaluateJavascript(Verrou.js(it), null) } }
+        }
+
         /** 1.6 : « ⬇ Mettre à jour » en bas de ⚙ (demande d'Hadrien du 03/11) = « Vérifier les mises à jour » du menu. */
         @JavascriptInterface
         fun update() {
